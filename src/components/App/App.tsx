@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Toaster, toast } from "react-hot-toast";
 
@@ -47,6 +47,11 @@ export default function App() {
   const movies = data?.results || [];
   const totalPages = data?.total_pages || 0;
 
+  useEffect(() => {
+    if (data && data.results.length === 0) {
+      toast.error("No movies found for your search query!");
+    }
+  }, [data]);
   return (
     <div className={css.app}>
       <Toaster position="top-right" />
